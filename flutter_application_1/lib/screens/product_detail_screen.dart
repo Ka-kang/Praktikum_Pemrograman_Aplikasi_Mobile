@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import '../models/product_models.dart';
 
-class ProductDetailScreen extends StatelessWidget {
+class ProductDetailScreen extends StatefulWidget { // Diubah ke StatefulWidget untuk animasi hati
   final Product product;
 
   const ProductDetailScreen({super.key, required this.product});
+
+  @override
+  State<ProductDetailScreen> createState() => _ProductDetailScreenState();
+}
+
+class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  bool isFavorite = false; // Status favorit lokal
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +22,20 @@ class ProductDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Bagian Gambar
                 Container(
                   height: 350,
                   width: double.infinity,
                   color: Colors.blue[50],
-                  child: const Icon(Icons.image, size: 150, color: Colors.grey),
+                  child: Image.asset(
+                    widget.product.image,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Center(
+                        child: Icon(Icons.broken_image, size: 100, color: Colors.grey),
+                      );
+                    },
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(20.0),
@@ -27,7 +43,7 @@ class ProductDetailScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        product.name,
+                        widget.product.name,
                         style: const TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
@@ -35,7 +51,7 @@ class ProductDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        product.price,
+                        widget.product.price,
                         style: const TextStyle(
                           fontSize: 20,
                           color: Colors.blueAccent,
@@ -44,37 +60,72 @@ class ProductDetailScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       const Text(
-                        "deskripsi produk",
+                        "Deskripsi Produk",
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 10),
-                      const Text(
-                        "Ini adalah deskripsi lengkap mengenai produk. \nProduk ini memiliki kualitas terbaik dengan material pilihan yang tahan lama. Cocok digunakan untuk kebutuhan sehari-hari Anda dengan desain yang sangat elegan dan modern.",
-                      style: TextStyle(color: Colors.grey, height: 1.5),
+                      // DESKRIPSI DINAMIS SEKARANG DI SINI
+                      Text(
+                        widget.product.description,
+                        style: const TextStyle(
+                          fontSize: 16, 
+                          color: Colors.black54,
+                          height: 1.5,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 100
-                ),
+                const SizedBox(height: 100),
               ],
             ),
           ),
+          
+          // Tombol Navigasi Atas (Kembali & Favorit)
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(10.0),
-              child: CircleAvatar(
-                backgroundColor: Colors.white,
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.black),
-                  onPressed: () => Navigator.pop(context),
-                ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CircleAvatar(
+                    backgroundColor: Colors.white.withOpacity(0.9),
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.black),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                  // TOMBOL FAVORIT
+                  CircleAvatar(
+                    backgroundColor: Colors.white.withOpacity(0.9),
+                    child: IconButton(
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: isFavorite ? Colors.red : Colors.black,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          isFavorite = !isFavorite;
+                        });
+                        // Opsional: Tambahkan SnackBar
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(isFavorite ? 'Ditambahkan ke favorit' : 'Dihapus dari favorit'),
+                            duration: const Duration(seconds: 1),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
+
+          // Bar Bagian Bawah (Keranjang)
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(

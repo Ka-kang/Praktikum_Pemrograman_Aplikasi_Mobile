@@ -33,7 +33,7 @@ Widget _buildHeader() {
       ),
     ),
     child: Column(
-      children: const[
+      children: const [
         CircleAvatar(
           radius: 50,
           backgroundColor: Colors.blueAccent,
@@ -77,11 +77,7 @@ Widget _buildMenuItem(IconData icon, String title, VoidCallback onTap) {
   return ListTile(
     leading: Icon(icon, color: Colors.blueAccent),
     title: Text(title, style: const TextStyle(fontSize: 16)),
-    trailing: const Icon(
-      Icons.arrow_forward_ios,
-      size: 16,
-      color: Colors.grey,
-    ),
+    trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
     onTap: onTap,
   );
 }

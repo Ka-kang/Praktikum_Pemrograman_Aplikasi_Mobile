@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/product_models.dart';
 import 'package:flutter_application_1/widgets/product_card.dart';
 
+
 class HomePage extends StatefulWidget {
   @override
   HomePageState createState() => HomePageState();
@@ -94,13 +95,13 @@ class ProductGridScreen extends StatelessWidget {
         const SizedBox(height: 15),
         Expanded(
           child: GridView.builder(
+            itemCount: dummyProducts.length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 15,
               mainAxisSpacing: 17,
               childAspectRatio: 0.75,
             ),
-            itemCount: 8,
             itemBuilder: (context, index) {
               return ProductCard(product: dummyProducts[index]);
               },
