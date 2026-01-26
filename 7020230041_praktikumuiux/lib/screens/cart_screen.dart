@@ -18,23 +18,18 @@ class CartScreen extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Bagian 1: Daftar Barang (List)
           Expanded(
             child: ListView.builder(
-              itemCount: 1, // Contoh jumlah barang
+              itemCount: 1, 
               padding: const EdgeInsets.all(15),
               itemBuilder: (context, index) => _buildCartItem(),
             ),
           ),
-
-          // Bagian 2: Ringkasan Pembayaran (Checkout Section)
           _buildCheckoutSection(),
         ],
       ),
     );
   }
-
-  // Widget untuk Item di dalam Keranjang
   Widget _buildCartItem() {
     return Container(
       margin: const EdgeInsets.only(bottom: 15),
@@ -52,7 +47,6 @@ class CartScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Gambar Produk (Placeholder)
           Container(
             width: 80,
             height: 80,
@@ -63,12 +57,10 @@ class CartScreen extends StatelessWidget {
             child: const Icon(Icons.image, color: Colors.blueAccent),
           ),
           const SizedBox(width: 15),
-
-          // Informasi Produk
-          Expanded(
+          const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
                   'MacBook Pro M2',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -85,8 +77,6 @@ class CartScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-
-          // Kontrol Jumlah Barang
           Row(
             children: [
               _buildQuantityBtn(Icons.remove),
@@ -109,8 +99,6 @@ class CartScreen extends StatelessWidget {
       ),
     );
   }
-
-  // Helper Button untuk Tambah/Kurang Jumlah
   Widget _buildQuantityBtn(IconData icon) {
     return Container(
       padding: const EdgeInsets.all(4),
@@ -121,8 +109,6 @@ class CartScreen extends StatelessWidget {
       child: Icon(icon, size: 16),
     );
   }
-
-  // Widget Bagian Bawah (Total & Tombol Checkout)
   Widget _buildCheckoutSection() {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -138,9 +124,9 @@ class CartScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+            children: [
               Text(
                 'Total Pembayaran',
                 style: TextStyle(fontSize: 16, color: Colors.grey),

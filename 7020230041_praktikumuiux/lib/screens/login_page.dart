@@ -3,6 +3,8 @@ import 'register_page.dart';
 import 'home_page.dart';
 
 class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
   @override
   _LoginPageState createState() => _LoginPageState();
 }
@@ -14,20 +16,20 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
+              const Text(
                 "Masuk",
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
 
               TextFormField(
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: "Email",
                   border: OutlineInputBorder(),
                 ),
@@ -39,11 +41,11 @@ class _LoginPageState extends State<LoginPage> {
                 },
               ),
 
-              SizedBox(height: 15),
+              const SizedBox(height: 15),
 
               TextFormField(
                 obscureText: true,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: "Password",
                   border: OutlineInputBorder(),
                 ),
@@ -55,18 +57,18 @@ class _LoginPageState extends State<LoginPage> {
                 },
               ),
 
-              SizedBox(height: 25),
+              const SizedBox(height: 25),
 
               ElevatedButton(
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (context) => HomePage()),
+                      MaterialPageRoute(builder: (context) => const HomePage()),
                     );
                   }
                 },
-                child: Text("Login"),
+                child: const Text("Login"),
               ),
 
               TextButton(
@@ -74,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                   context,
                   MaterialPageRoute(builder: (context) => RegisterPage()),
                 ),
-                child: Text("Belum punya akun? Daftar sekarang"),
+                child: const Text("Belum punya akun? Daftar sekarang"),
               ),
             ],
           ),

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/product_models.dart';
 import 'package:flutter_application_1/widgets/product_card.dart';
+import 'cart_screen.dart';
+import 'profile_screen.dart';
 
 
 class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
   @override
   HomePageState createState() => HomePageState();
 }
@@ -12,9 +16,9 @@ class HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    ProductGridScreen(),
-    CartScreen(),
-    // ProfileScreen(),
+    const ProductGridScreen(),
+    const CartScreen(),
+    const ProfileScreen(),
     ];
 
     void _onItemTapped(int index) {
@@ -112,27 +116,3 @@ class ProductGridScreen extends StatelessWidget {
     );
   }
 }
-
-class CartScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        "Halaman Cart",
-        style: TextStyle(fontSize: 18, color: Colors.grey),
-      ),
-    );
-  }
-}
-
-// class ProfileScreen extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return const Center(
-//       child: Text(
-//         "Halaman Profile",
-//         style: TextStyle(fontSize: 18, color: Colors.grey),
-//       ),
-//     );
-//   }
-// }

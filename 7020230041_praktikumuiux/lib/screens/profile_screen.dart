@@ -32,8 +32,8 @@ Widget _buildHeader() {
         bottomRight: Radius.circular(30),
       ),
     ),
-    child: Column(
-      children: const [
+    child: const Column(
+      children: [
         CircleAvatar(
           radius: 50,
           backgroundColor: Colors.blueAccent,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/product_models.dart';
 
-class ProductDetailScreen extends StatefulWidget { // Diubah ke StatefulWidget untuk animasi hati
+class ProductDetailScreen extends StatefulWidget {
   final Product product;
 
   const ProductDetailScreen({super.key, required this.product});
@@ -11,7 +11,7 @@ class ProductDetailScreen extends StatefulWidget { // Diubah ke StatefulWidget u
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
-  bool isFavorite = false; // Status favorit lokal
+  bool isFavorite = false;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Bagian Gambar
                 Container(
                   height: 350,
                   width: double.infinity,
@@ -67,7 +66,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         ),
                       ),
                       const SizedBox(height: 10),
-                      // DESKRIPSI DINAMIS SEKARANG DI SINI
                       Text(
                         widget.product.description,
                         style: const TextStyle(
@@ -83,8 +81,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ],
             ),
           ),
-          
-          // Tombol Navigasi Atas (Kembali & Favorit)
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(10.0),
@@ -98,7 +94,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
-                  // TOMBOL FAVORIT
                   CircleAvatar(
                     backgroundColor: Colors.white.withOpacity(0.9),
                     child: IconButton(
@@ -110,7 +105,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         setState(() {
                           isFavorite = !isFavorite;
                         });
-                        // Opsional: Tambahkan SnackBar
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(isFavorite ? 'Ditambahkan ke favorit' : 'Dihapus dari favorit'),
@@ -124,19 +118,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ),
             ),
           ),
-
-          // Bar Bagian Bawah (Keranjang)
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 10,
-                    offset: const Offset(0, -5),
+                    offset: Offset(0, -5),
                   ),
                 ],
               ),
